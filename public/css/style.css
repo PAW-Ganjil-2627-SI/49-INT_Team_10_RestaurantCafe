@@ -1,0 +1,380 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f6f8;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    background-color: #5c4033;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar h2 {
+    font-size: 22px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+
+/* =========================
+   INPUT PAGE
+========================= */
+
+.input-container {
+    width: 85%;
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+.title {
+    margin-bottom: 25px;
+}
+
+.title h1 {
+    color: #5c4033;
+    margin-bottom: 8px;
+}
+
+.title p {
+    color: #777;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #5c4033;
+}
+
+.button-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn-save {
+    background: #5c4033;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn-cancel {
+    background: #e5e7eb;
+    color: #333;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+}
+
+
+/* =========================
+   DISPLAY PAGE
+========================= */
+
+.display-container {
+    width: 90%;
+    margin: 40px auto;
+}
+
+.display-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.display-header h1 {
+    color: #5c4033;
+    margin-bottom: 5px;
+}
+
+.display-header p {
+    color: #777;
+}
+
+.btn-add {
+    background: #5c4033;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.table-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #5c4033;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+tbody tr:hover {
+    background: #f8f9fa;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.active {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.inactive {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* =========================
+   ACTION BUTTON
+========================= */
+
+.btn-edit {
+    background: #f59e0b;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-delete {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 4px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    color: #777;
+}
+
+
+
+/* LOGIN PAGE */
+
+body:has(.login-container) {
+    margin: 0;
+    min-height: 100dvh;
+    overflow: hidden;
+}
+
+body:has(.login-container) .login-container {
+    width: 100%;
+    max-width: 480px;
+    height: calc(100dvh - 70px);
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container .title {
+    width: 100%;
+    text-align: center;
+    margin: 0 0 20px;
+}
+
+.login-container .title h1 {
+    margin: 0 0 8px;
+}
+
+.login-container .title p {
+    margin: 0;
+}
+
+.login-container .card {
+    width: 100%;
+    margin: 0;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+
+/* LOGIN PAGE - NO SCROLL */
+
+body:has(.login-container) {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.login-container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+body:has(.login-container) .login-container {
+    height: calc(100dvh - 70px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-container .title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* LOGIN BUTTON */
+
+.login-container .card button {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 20px;
+
+    background-color: #604537;
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.login-container .card button:hover {
+    background-color: #493226;
+}
+
+/* NAVBAR LINKS */
+.navbar .nav-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 25px;
+}
+
+/* NAVBAR LINKS TEXT */
+.navbar .nav-links a {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* LOGOUT FORM */
+.navbar .nav-links form {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+}
+
+/* LOGOUT BUTTON */
+.btn-logout {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 5px;
+    padding: 9px 20px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-logout:hover {
+    background-color: white;
+    color: #604537;
+}

@@ -20,7 +20,7 @@ class RoleMiddleware
         }
 
         // Check user role
-        if (auth()->user()->role !== $role) {
+        if (auth()->users()->role !== $role) {
             abort(403, 'Access denied. You do not have permission.');
         }
 

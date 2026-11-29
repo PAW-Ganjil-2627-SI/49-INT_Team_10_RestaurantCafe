@@ -11,14 +11,7 @@
 </head>
 
 <body>
-    <div class="navbar">
-        <h2>Restaurant & Cafe System</h2>
-        <div>
-            <a href="{{ route('employee.index') }}">Employee Data</a>
-            <a href="{{ route('employee.create') }}">Add Employee</a>
-        </div>
-    </div>
-
+    @include('partials.navbar')
     <div class="input-container">
         <div class="title">
             <h1>Add Employee</h1>

@@ -11,24 +11,7 @@
 </head>
 
 <body>
-    <div class="navbar">
-        <h2>Restaurant & Cafe System</h2>
-        <div class="nav-links">
-            <a href="{{ route('employee.index') }}">Employee Data</a>
-            
-            @if(auth()->user()->role === 'admin')
-                <a href="{{ url('/employees/create') }}">Add Employee</a>
-            @endif
-
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="btn-logout">
-                    Logout
-                </button>
-            </form>
-        </div>
-    </div>
-
+    @include('partials.navbar')
     <div class="display-container">
         <div class="display-header">
             <div>

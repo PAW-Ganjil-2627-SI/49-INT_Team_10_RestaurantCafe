@@ -33,7 +33,15 @@ body {
 .navbar a {
     color: white;
     text-decoration: none;
-    margin-left: 25px;
+    margin-left: 0px;
+}
+/* NAVBAR LINKS */
+.navbar .nav-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 25px;
 }
 
 

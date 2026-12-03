@@ -4,6 +4,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MenuController;
 
 // Redirect homepage
 Route::get('/', function () {
@@ -37,6 +38,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/employees', [EmployeeController::class, 'index'])
         ->name('employee.index');
 
+    Route::get('/menu', [MenuController::class, 'index'])
+        ->name('menu.index');
+
     // ini buat akses Only admin jadi can manage employees
     Route::middleware('role:admin')->group(function () {
 
@@ -54,5 +58,20 @@ Route::middleware('auth')->group(function () {
 
         Route::delete('/employees/{id}', [EmployeeController::class, 'destroy'])
             ->name('employee.destroy');
+
+        Route::get('/menu/create', [MenuController::class, 'create'])
+            ->name('menu.create');
+
+        Route::post('/menu', [MenuController::class, 'store'])
+            ->name('menu.store');
+
+        Route::get('/menu/{menu}/edit', [MenuController::class, 'edit'])
+            ->name('menu.edit');
+
+        Route::put('/menu/{menu}', [MenuController::class, 'update'])
+            ->name('menu.update');
+
+        Route::delete('/menu/{menu}', [MenuController::class, 'destroy'])
+            ->name('menu.destroy');
     });
 });

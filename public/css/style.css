@@ -386,3 +386,21 @@ body:has(.login-container) .login-container {
     background-color: white;
     color: #604537;
 }
+
+/* AUTH LINK */
+.auth-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+.auth-link a {
+    color: #5c4033;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}

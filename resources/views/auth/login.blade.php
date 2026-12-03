@@ -15,10 +15,16 @@
     <div class="login-container">
         <div class="title">
             <h1>Login</h1>
-            <p>Sign in to manage restaurant employees.</p>
+            <p>Sign in to Restaurant & Cafe System.</p>
         </div>
 
         <div class="card">
+            @if (session('success'))
+                <p style="color: green;">
+                    {{ session('success') }}
+                </p>
+            @endif
+
             @if ($errors->any())
                 <p style="color: red;">
                     {{ $errors->first() }}
@@ -47,6 +53,11 @@
                     </button>
                 </div>
             </form>
+
+            <p class="auth-link">
+                Don't have an account?
+                <a href="{{ route('register') }}">Register</a>
+            </p>
         </div>
     </div>
 

@@ -12,24 +12,32 @@ Route::get('/', function () {
 
 // Guest routes
 Route::middleware('guest')->group(function () {
+   // Login
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
     Route::post('/login', [AuthController::class, 'login']);
+
+    // Register
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
+
+    Route::post('/register', [AuthController::class, 'register'])
+        ->name('register.store');
 });
 
-// Authenticated routes
+// ini buat Authenticated routes
 Route::middleware('auth')->group(function () {
 
-    // Logout
+    // ini buat Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    // Admin and staff can view employees
+    // ini buat Admin and staff can view employees
     Route::get('/employees', [EmployeeController::class, 'index'])
         ->name('employee.index');
 
-    // Only admin can manage employees
+    // ini buat akses Only admin jadi can manage employees
     Route::middleware('role:admin')->group(function () {
 
         Route::get('/employees/create', [EmployeeController::class, 'create'])

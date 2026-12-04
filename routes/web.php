@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MenuController;
 
 // Redirect homepage
 Route::get('/', function () {
@@ -13,20 +14,28 @@ Route::get('/', function () {
 
 // Guest routes
 Route::middleware('guest')->group(function () {
+   // Login
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
     Route::post('/login', [AuthController::class, 'login']);
+
+    // Register
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
+
+    Route::post('/register', [AuthController::class, 'register'])
+        ->name('register.store');
 });
 
-// Authenticated routes
+// ini buat Authenticated routes
 Route::middleware('auth')->group(function () {
 
-    // Logout
+    // ini buat Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    // Admin and staff can view employees
+    // ini buat Admin and staff can view employees
     Route::get('/employees', [EmployeeController::class, 'index'])
         ->name('employee.index');
 
@@ -35,6 +44,10 @@ Route::middleware('auth')->group(function () {
         ->name('suppliers.index');
 
     // Only admin can manage employees
+    Route::get('/menu', [MenuController::class, 'index'])
+        ->name('menu.index');
+
+    // ini buat akses Only admin jadi can manage employees
     Route::middleware('role:admin')->group(function () {
 
         Route::get('/employees/create', [EmployeeController::class, 'create'])
@@ -66,5 +79,19 @@ Route::middleware('auth')->group(function () {
 
         Route::delete('/suppliers/{supplier}', [SupplierController::class, 'destroy'])
             ->name('suppliers.destroy');
+        Route::get('/menu/create', [MenuController::class, 'create'])
+            ->name('menu.create');
+
+        Route::post('/menu', [MenuController::class, 'store'])
+            ->name('menu.store');
+
+        Route::get('/menu/{menu}/edit', [MenuController::class, 'edit'])
+            ->name('menu.edit');
+
+        Route::put('/menu/{menu}', [MenuController::class, 'update'])
+            ->name('menu.update');
+
+        Route::delete('/menu/{menu}', [MenuController::class, 'destroy'])
+            ->name('menu.destroy');
     });
 });

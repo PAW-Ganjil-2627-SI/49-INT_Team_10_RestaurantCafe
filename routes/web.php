@@ -68,3 +68,7 @@ Route::middleware('auth')->group(function () {
             ->name('suppliers.destroy');
     });
 });
+
+Route::get('/api/suppliers', function () {
+    return \App\Models\Supplier::all();
+});
